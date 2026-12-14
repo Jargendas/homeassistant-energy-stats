@@ -1,0 +1,34 @@
+{
+    "config": {
+        "abort": {
+            "reconfigure_successful": "Die Energy-Stats-Einstellungen wurden aktualisiert."
+        },
+        "step": {
+            "user": {
+                "title": "Energy Stats konfigurieren",
+                "description": "Bitte Rücksetzzeit und Sensoren auswählen.",
+                "data": {
+                    "daily_reset_time": "Tägliche Rücksetzzeit",
+                    "grid_power": "Netzleistung (Bezug positiv)",
+                    "grid_in_energy": "Energiebezug aus dem Netz",
+                    "grid_out_energy": "Energieeinspeisung ins Netz",
+                    "pv_power": "PV-Leistung",
+                    "pv_energy": "PV-Energie",
+                    "battery_power": "Batterieleistung (Entladen positiv)",
+                    "battery_energy": "Gespeicherte Batterieenergie",
+                    "initial_battery_energy_mix": "Anfänglicher Solarenergieanteil der Batterie",
+                    "car_charging_power": "Ladeleistung Auto 1 (Laden positiv, Entladen negativ)",
+                    "car_charging_limit_power": "Ladeleistungsgrenze Auto 1",
+                    "car_charging_energy": "Ladeenergiezähler Auto 1",
+                    "car_connected": "Auto 1 verbunden",
+                    "car_soc": "Ladestand Auto 1",
+                    "car2_charging_power": "Ladeleistung Auto 2 (Laden positiv, Entladen negativ)",
+                    "car2_charging_limit_power": "Ladeleistungsgrenze Auto 2",
+                    "car2_charging_energy": "Ladeenergiezähler Auto 2",
+                    "car2_connected": "Auto 2 verbunden",
+                    "car2_soc": "Ladestand Auto 2"
+                }
+            }
+        }
+    }
+}

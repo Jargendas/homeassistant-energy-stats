@@ -1,4 +1,6 @@
 colorlog==6.9.0
 homeassistant==2025.8.0
 pip>=21.3.1
+# Home Assistant 2025.8 pins aiodns 3.5, which is incompatible with pycares 5.
+pycares<5
 ruff==0.12.9

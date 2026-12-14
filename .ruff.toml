@@ -21,5 +21,9 @@ fixture-parentheses = false
 [lint.pyupgrade]
 keep-runtime-typing = true
 
+[lint.per-file-ignores]
+# unittest test doubles must match HA's signatures and inspect coordinator state.
+"tests/*" = ["ANN", "ARG002", "B010", "D", "PT009", "PT027", "SLF001"]
+
 [lint.mccabe]
 max-complexity = 25

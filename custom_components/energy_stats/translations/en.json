@@ -1,5 +1,8 @@
 {
     "config": {
+        "abort": {
+            "reconfigure_successful": "Energy Stats settings were updated."
+        },
         "step": {
             "user": {
                 "title": "Energy Stats Configuration",
@@ -14,11 +17,16 @@
                     "battery_power": "Battery Power (discharging positive)",
                     "battery_energy": "Battery Stored Energy",
                     "initial_battery_energy_mix": "Initial PV Energy in Battery",
-                    "car_charging_power": "Car Charging Power",
+                    "car_charging_power": "Car Charging Power (charging positive)",
                     "car_charging_limit_power": "Car Charging Limit Power",
                     "car_charging_energy": "Car Charging Energy",
                     "car_connected": "Car Connected",
-                    "car_soc": "Car SoC"
+                    "car_soc": "Car SoC",
+                    "car2_charging_power": "Car 2 Charging Power (charging positive)",
+                    "car2_charging_limit_power": "Car 2 Charging Limit Power",
+                    "car2_charging_energy": "Car 2 Charging Energy",
+                    "car2_connected": "Car 2 Connected",
+                    "car2_soc": "Car 2 SoC"
                 }
             }
         }

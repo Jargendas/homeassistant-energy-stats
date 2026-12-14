@@ -26,8 +26,29 @@ async def async_setup_entry(
     _LOGGER.debug("Executing async_setup_entry (sensor)...")
     coordinator = hass.data[DOMAIN][entry.entry_id]
 
+    configured = coordinator.sensors
+    keys = set(coordinator.data["calculated_keys"])
+    keys.update({"home_energy_daily", "home_energy_mix_daily"})
+    if configured.get("grid_out_energy") or configured.get("grid_power"):
+        keys.add("grid_out_energy_daily")
+    if configured.get("pv_energy") or configured.get("pv_power"):
+        keys.add("pv_energy_daily")
+    if configured.get("battery_power"):
+        keys.add("battery_energy_mix")
+    for car in ("car", "car2"):
+        if configured.get(f"{car}_charging_energy") or configured.get(
+            f"{car}_charging_power"
+        ):
+            keys.add(f"{car}_charging_energy_session")
+        if configured.get(f"{car}_charging_power"):
+            keys.add(f"{car}_charging_energy_mix")
+        if configured.get(f"{car}_soc"):
+            keys.add(f"{car}_charging_added_soc")
+
     entities: list[SensorEntity] = []
-    for key in coordinator.data["calculated_keys"]:
+    for key in CALCULATED_VALUES:
+        if key not in keys:
+            continue
         _LOGGER.debug("Creating sensor for %s", key)
         entity = EnergyStatsSensor(coordinator, key)
         entities.append(entity)
@@ -54,6 +75,14 @@ class EnergyStatsSensor(CoordinatorEntity, SensorEntity):
     def native_value(self) -> StateType | date | datetime | Decimal | None:
         """Return the value provided by the coordinator."""
         return self.coordinator.data.get(self._key)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, bool]:
+        """Indicate whether measurement gaps make this statistic incomplete."""
+        return {
+            "energy_stats_incomplete": self._key
+            in self.coordinator.data.get("incomplete_keys", [])
+        }
 
     @property
     def available(self) -> bool:

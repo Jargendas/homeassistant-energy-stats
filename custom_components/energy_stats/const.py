@@ -18,6 +18,11 @@ SENSOR_KEYS = {
     "car_charging_energy": ["energy", "optional"],
     "car_connected": ["plug", "optional"],
     "car_soc": ["battery", "optional"],
+    "car2_charging_power": ["power", "optional"],
+    "car2_charging_limit_power": ["power", "optional"],
+    "car2_charging_energy": ["energy", "optional"],
+    "car2_connected": ["plug", "optional"],
+    "car2_soc": ["battery", "optional"],
 }
 
 CALCULATED_VALUES = {
@@ -41,6 +46,24 @@ CALCULATED_VALUES = {
     ],
     "car_charging_added_soc": [
         "SoC Added (last charging session)",
+        None,
+        "measurement",
+        "%",
+    ],
+    "car2_charging_energy_session": [
+        "Energy Current Charging Session Car 2",
+        "energy",
+        "total",
+        "Wh",
+    ],
+    "car2_charging_energy_mix": [
+        "Energy Mix Car 2 Charging (last session)",
+        None,
+        "measurement",
+        None,
+    ],
+    "car2_charging_added_soc": [
+        "SoC Added Car 2 (last charging session)",
         None,
         "measurement",
         "%",
